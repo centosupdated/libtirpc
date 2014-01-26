@@ -1,8 +1,8 @@
 %define _root_libdir    /%{_lib}
 
 Name:		   libtirpc
-Version:		0.2.3
-Release:		3%{?dist}
+Version:		0.2.4
+Release:		0.3%{?dist}
 Summary:		Transport Independent RPC Library
 Group:		  	System Environment/Libraries
 License:		SISSL and BSD
@@ -10,8 +10,6 @@ URL:  			http://nfsv4.bullopensource.org/
 
 BuildRoot:	%{_tmppath}/%{name}-%{version}-%{release}-root-%(%{__id_u} -n)
 Source0:	http://downloads.sourceforge.net/libtirpc/libtirpc-%{version}.tar.bz2
-
-Patch001: libtirpc-0.2.4-rc2.patch
 
 BuildRequires:		automake, autoconf, libtool, pkgconfig
 BuildRequires:		krb5-devel
@@ -42,15 +40,13 @@ developing programs which use the tirpc library.
 %prep
 %setup -q
 
-%patch001 -p1
-
 # Remove .orig files
 find . -name "*.orig" | xargs rm -f
 
 %build
 sh autogen.sh
 autoreconf -fisv
-%configure --enable-gss
+%configure
 make all
 
 %install
@@ -131,6 +127,21 @@ rm -rf %{buildroot}
 %{_mandir}/*/*
 
 %changelog
+* Fri Jan 24 2014 Daniel Mach <dmach@redhat.com> - 0.2.4-0.3
+- Mass rebuild 2014-01-24
+
+* Fri Dec 27 2013 Daniel Mach <dmach@redhat.com> - 0.2.4-0.2
+- Mass rebuild 2013-12-27
+
+* Fri Dec 13 2013 Steve Dickson <steved@redhat.com> 0.2.4-0.1
+- Update to latest upstream release: 0.2.4 (bz 1040593)
+
+* Wed Dec 11 2013 Steve Dickson <steved@redhat.com> 0.2.4-0
+- Update to latest upstream release: 0.2.4 (bz 1038736)
+
+* Tue Nov 26 2013 Steve Dickson <steved@redhat.com> 0.2.3-4
+- Update to latest RC release: libtirpc-0-2-4-rc3 (bz 1034434)
+
 * Tue Jul  2 2013 Steve Dickson <steved@redhat.com> 0.2.3-3
 - Update to latest RC release: libtirpc-0-2-4-rc2 (bz 959469)
 
