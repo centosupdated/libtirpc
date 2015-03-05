@@ -2,7 +2,7 @@
 
 Name:		   libtirpc
 Version:		0.2.4
-Release:		0.3%{?dist}
+Release:		0.5%{?dist}
 Summary:		Transport Independent RPC Library
 Group:		  	System Environment/Libraries
 License:		SISSL and BSD
@@ -13,6 +13,12 @@ Source0:	http://downloads.sourceforge.net/libtirpc/libtirpc-%{version}.tar.bz2
 
 BuildRequires:		automake, autoconf, libtool, pkgconfig
 BuildRequires:		krb5-devel
+
+#
+# RHEL7.1
+#
+Patch001: libtirpc-0.2.4-svc-buffer-overflow.patch
+Patch002: libtirpc-0.2.4-nonblocking-mode.patch
 
 %description
 This package contains SunLib's implementation of transport-independent
@@ -39,6 +45,10 @@ developing programs which use the tirpc library.
 
 %prep
 %setup -q
+# 1102765 - rpcbind segfaults in svc_vc_recv
+%patch001 -p1
+# 1162714 - Non blocking mode for writes is broken
+%patch002 -p1
 
 # Remove .orig files
 find . -name "*.orig" | xargs rm -f
@@ -127,6 +137,12 @@ rm -rf %{buildroot}
 %{_mandir}/*/*
 
 %changelog
+* Sat Nov 15 2014 Steve Dickson <steved@redhat.com> 0.2.4-0.5
+- Fixed the non-blocking mode (bz 1162714)
+
+* Wed Sep 17 2014 Steve Dickson <steved@redhat.com> 0.2.4-0.4
+- Avoid buffer overruns svcauth_gss_validate() (bz 1102765)
+
 * Fri Jan 24 2014 Daniel Mach <dmach@redhat.com> - 0.2.4-0.3
 - Mass rebuild 2014-01-24
 
