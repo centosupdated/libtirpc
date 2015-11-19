@@ -2,7 +2,7 @@
 
 Name:		   libtirpc
 Version:		0.2.4
-Release:		0.5%{?dist}
+Release:		0.6%{?dist}
 Summary:		Transport Independent RPC Library
 Group:		  	System Environment/Libraries
 License:		SISSL and BSD
@@ -19,6 +19,11 @@ BuildRequires:		krb5-devel
 #
 Patch001: libtirpc-0.2.4-svc-buffer-overflow.patch
 Patch002: libtirpc-0.2.4-nonblocking-mode.patch
+
+#
+# RHEL7.2
+#
+Patch003: libtirpc-0.2.4-mem-leak.patch
 
 %description
 This package contains SunLib's implementation of transport-independent
@@ -49,6 +54,8 @@ developing programs which use the tirpc library.
 %patch001 -p1
 # 1162714 - Non blocking mode for writes is broken
 %patch002 -p1
+# 1236187 - Memory Leak in libtirpc 
+%patch003 -p1
 
 # Remove .orig files
 find . -name "*.orig" | xargs rm -f
@@ -137,6 +144,9 @@ rm -rf %{buildroot}
 %{_mandir}/*/*
 
 %changelog
+* Mon Jun 29 2015 Steve Dickson <steved@redhat.com> 0.2.4-0.6
+- Fixed a couple memory leaks (bz 1236187)
+
 * Sat Nov 15 2014 Steve Dickson <steved@redhat.com> 0.2.4-0.5
 - Fixed the non-blocking mode (bz 1162714)
 
