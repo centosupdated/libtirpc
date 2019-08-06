@@ -2,7 +2,7 @@
 
 Name:		   libtirpc
 Version:		0.2.4
-Release:		0.15%{?dist}
+Release:		0.16%{?dist}
 Summary:		Transport Independent RPC Library
 Group:		  	System Environment/Libraries
 License:		SISSL and BSD
@@ -41,8 +41,15 @@ Patch009: libtirpc-0.2.4-CVE-2017-8779.patch
 
 #
 # RHEL7.6
+#
 Patch010: libtirpc-0.2.4-xdrstdio.patch
 Patch011: libtirpc-0.2.4-covscan.patch
+
+#
+# RHEL7.7
+#
+Patch012: libtirpc-0.2.4-badfree.patch
+Patch013: libtirpc-0.2.4-eof.patch
 
 %description
 This package contains SunLib's implementation of transport-independent
@@ -91,6 +98,10 @@ developing programs which use the tirpc library.
 %patch010 -p1
 # 1627856 - Backport important issues found by covscan in...
 %patch011 -p1
+# 1631609 - BAD_FREE: "free" frees incorrect pointer "tmp" found by covscan
+%patch012 -p1
+# 1331554 - rpcbind closes connection when rpc fragment sent...
+%patch013 -p1
 
 # Remove .orig files
 find . -name "*.orig" | xargs rm -f
@@ -179,6 +190,10 @@ rm -rf %{buildroot}
 %{_mandir}/*/*
 
 %changelog
+* Mon Dec 17 2018 Steve Dickson <steved@redhat.com> 0.2.4-0.16
+- getnetconfig.c: fix a BAD_FREE (CWE-763) (bz 1631609)
+- Fix EOF detection on non-blocking socket (bz 1331554)
+
 * Wed Sep 19 2018 Steve Dickson <steved@redhat.com> 0.2.4-0.15
 - Fixed typo in spec file (bz 1627856)
 
