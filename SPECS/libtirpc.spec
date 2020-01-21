@@ -2,11 +2,11 @@
 
 Name:			libtirpc
 Version:		1.1.4
-Release:		3%{?dist}
+Release:		4%{?dist}
 Summary:		Transport Independent RPC Library
 Group:		  	System Environment/Libraries
 License:		SISSL and BSD
-URL:  			http://nfsv4.bullopensource.org/
+URL:  			http://git.linux-nfs.org/?p=steved/libtirpc.git;a=summary
 Source0:		http://downloads.sourceforge.net/libtirpc/libtirpc-%{version}.tar.bz2
 
 #
@@ -16,6 +16,12 @@ Source0:		http://downloads.sourceforge.net/libtirpc/libtirpc-%{version}.tar.bz2
 Patch001: libtirpc-1.1.4-covscan.patch
 # bz 1631614
 Patch002: libtirpc-1.1.4-dup_ncp-bad-free.patch 
+
+#
+# RHEL 8.1
+#
+# bz 1641875
+Patch003: libtirpc-1.1.4-fix-EOF-non-block.patch
 
 BuildRequires:		automake, autoconf, libtool, pkgconfig
 BuildRequires:		krb5-devel
@@ -136,6 +142,11 @@ mv %{buildroot}%{_mandir}/man3 %{buildroot}%{_mandir}/man3t
 %{_mandir}/*/*
 
 %changelog
+* Wed Jul 24 2019 Steve Dickson <steved@redhat.com> 1.1.4-4
+- Enable gating using reverse dependency testing of nfs-utils (bz 1681965)
+- Updated the URL (bz 1638671)
+- Fix EOF detection on non-blocking socket (bz 1641875)
+
 * Sat Oct  6 2018 Steve Dickson <steved@redhat.com> 1.1.4-3
 - Fixed bad free in dup_ncp() (bz 1631614)
 
