@@ -2,7 +2,7 @@
 
 Name:			libtirpc
 Version:		1.1.4
-Release:		5%{?dist}
+Release:		6%{?dist}
 Summary:		Transport Independent RPC Library
 Group:		  	System Environment/Libraries
 License:		SISSL and BSD
@@ -30,6 +30,12 @@ Patch003: libtirpc-1.1.4-fix-EOF-non-block.patch
 Patch004: libtirpc-1.1.4-blacklist.patch
 # bz 1934866
 Patch005: libtirpc-1.1.4-disallow-auth_refresh.patch
+
+#
+# RHEL 8.6
+#
+# bz 1940341 
+Patch006: libtirpc-1.1.4-dos-fix.patch
 
 BuildRequires:		automake, autoconf, libtool, pkgconfig
 BuildRequires:		krb5-devel
@@ -150,6 +156,9 @@ mv %{buildroot}%{_mandir}/man3 %{buildroot}%{_mandir}/man3t
 %{_mandir}/*/*
 
 %changelog
+* Thu Dec  2 2021 Steve Dickson <steved@redhat.com> 1.1.4-6
+- Fix DoS vulnerability in libtirpc (bz 1940341)
+
 * Sat Apr 17 2021 Steve Dickson <steved@redhat.com> 1.1.4-5
 - blacklist: Add a few more well known ports (bz 1854147)
 - Disallow calling auth_refresh from clnt_call with RPCSEC_GSS (bz 1934866)
