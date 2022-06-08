@@ -2,7 +2,7 @@
 
 Name:			libtirpc
 Version:		1.1.4
-Release:		6%{?dist}
+Release:		7%{?dist}
 Summary:		Transport Independent RPC Library
 Group:		  	System Environment/Libraries
 License:		SISSL and BSD
@@ -36,6 +36,12 @@ Patch005: libtirpc-1.1.4-disallow-auth_refresh.patch
 #
 # bz 1940341 
 Patch006: libtirpc-1.1.4-dos-fix.patch
+
+#
+# RHEL 8.7
+#
+# bz 2042196
+Patch007: libtirpc-1.1.4-dgcall-free.patch
 
 BuildRequires:		automake, autoconf, libtool, pkgconfig
 BuildRequires:		krb5-devel
@@ -156,6 +162,9 @@ mv %{buildroot}%{_mandir}/man3 %{buildroot}%{_mandir}/man3t
 %{_mandir}/*/*
 
 %changelog
+* Tue May 31 2022 Steve Dickson <steved@redhat.com> 1.1.4-7
+- clnt_dg_call: Fix use-after-free accessing the error number (bz 2042196)
+
 * Thu Dec  2 2021 Steve Dickson <steved@redhat.com> 1.1.4-6
 - Fix DoS vulnerability in libtirpc (bz 1940341)
 
