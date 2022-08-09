@@ -2,7 +2,7 @@
 
 Name:			libtirpc
 Version:		1.1.4
-Release:		7%{?dist}
+Release:		8%{?dist}
 Summary:		Transport Independent RPC Library
 Group:		  	System Environment/Libraries
 License:		SISSL and BSD
@@ -42,6 +42,10 @@ Patch006: libtirpc-1.1.4-dos-fix.patch
 #
 # bz 2042196
 Patch007: libtirpc-1.1.4-dgcall-free.patch
+# bz 2107650
+Patch008: libtirpc-1.1.4-v2proto-mech.patch
+# bz 2112116
+Patch009: libtirpc-1.1.4-multithr-cleanup.patch
 
 BuildRequires:		automake, autoconf, libtool, pkgconfig
 BuildRequires:		krb5-devel
@@ -162,6 +166,10 @@ mv %{buildroot}%{_mandir}/man3 %{buildroot}%{_mandir}/man3t
 %{_mandir}/*/*
 
 %changelog
+* Wed Aug  3 2022 Steve Dickson <steved@redhat.com> 1.1.4-8
+- rpcb_clnt.c add mechanism to try v2 protocol first (bz 2107650)
+- Multithreaded cleanup (bz 2112116)
+
 * Tue May 31 2022 Steve Dickson <steved@redhat.com> 1.1.4-7
 - clnt_dg_call: Fix use-after-free accessing the error number (bz 2042196)
 
