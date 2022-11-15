@@ -1,8 +1,8 @@
 %define _root_libdir    /%{_lib}
 
 Name:			libtirpc
-Version:		1.3.2
-Release:		1%{?dist}
+Version:		1.3.3
+Release:		0%{?dist}
 Summary:		Transport Independent RPC Library
 License:		SISSL and BSD
 URL:  			http://git.linux-nfs.org/?p=steved/libtirpc.git;a=summary
@@ -112,6 +112,9 @@ mv %{buildroot}%{_mandir}/man3 %{buildroot}%{_mandir}/man3t
 %{_mandir}/*/*
 
 %changelog
+* Mon Aug 15 2022 Steve Dickson <steved@redhat.com> - 1.3.3
+- Rebased to libtirpc-1.3.3 (bz 2118157)
+
 * Mon Aug 09 2021 Mohan Boddu <mboddu@redhat.com> - 1.3.2-1
 - Rebuilt for IMA sigs, glibc 2.34, aarch64 flags
   Related: rhbz#1991688
